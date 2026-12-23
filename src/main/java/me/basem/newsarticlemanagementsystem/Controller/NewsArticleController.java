@@ -93,7 +93,7 @@ public class NewsArticleController {
         if (!category.equalsIgnoreCase("politics")
                 && !category.equalsIgnoreCase("sports")
                 && !category.equalsIgnoreCase("technology")) {
-            return ResponseEntity.status(400).body("Category should be either 'politics', 'sports', or 'technology'");
+            return ResponseEntity.status(400).body(new ApiResponse("Category should be either 'politics', 'sports', or 'technology'"));
         }
 
         List<NewsArticle> result = newsArticleService.getNewsArticlesByCategory(category);
