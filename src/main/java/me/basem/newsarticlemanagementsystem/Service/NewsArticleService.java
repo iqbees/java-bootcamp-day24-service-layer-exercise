@@ -51,15 +51,19 @@ public class NewsArticleService {
         return false;
     }
 
-    public boolean publishNewsArticle(String id) {
+    public int publishNewsArticle(String id) {
         for (NewsArticle article : newsArticles) {
             if (article.getId().equals(id)) {
+                if (article.isPublished()) {
+                    return 1;
+                }
+
                 article.setPublished(true);
                 article.setPublishDate(LocalDate.now());
-                return true;
+                return 2;
             }
         }
-        return false;
+        return 3;
     }
 
     public List<NewsArticle> getAllPublishedNewsArticles() {

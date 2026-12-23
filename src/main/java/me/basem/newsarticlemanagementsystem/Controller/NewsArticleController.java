@@ -72,13 +72,17 @@ public class NewsArticleController {
 
     @PutMapping("/publish/{id}")
     public ResponseEntity<ApiResponse> publishNewsArticle(@PathVariable String id) {
-        boolean isPublished = newsArticleService.publishNewsArticle(id);
+        int status = newsArticleService.publishNewsArticle(id);
 
-        if (isPublished) {
-            return ResponseEntity.status(200).body(new ApiResponse("News article published successfully"));
+        if (status == 1) {
+            return ResponseEntity.status(400).body(new ApiResponse("Article is already published"));
         }
 
-        return ResponseEntity.status(400).body(new ApiResponse("News article was not found with that ID"));
+        if (status == 2) {
+            return ResponseEntity.status(400).body(new ApiResponse("News article was not found with that ID"));
+        }
+
+        return ResponseEntity.status(200).body(new ApiResponse("News article published successfully"));
     }
 
     @GetMapping("/get-all-published")
