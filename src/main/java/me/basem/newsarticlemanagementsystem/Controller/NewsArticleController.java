@@ -30,13 +30,17 @@ public class NewsArticleController {
             return ResponseEntity.status(400).body(new ApiResponse(message));
         }
 
-        boolean isAdded = newsArticleService.addNewsArticle(newsArticle);
+        int status = newsArticleService.addNewsArticle(newsArticle);
 
-        if (isAdded) {
-            return ResponseEntity.status(200).body(new ApiResponse("News article added successfully"));
+        if (status == 1) {
+            return ResponseEntity.status(400).body(new ApiResponse("isPublished should be false"));
         }
 
-        return ResponseEntity.status(400).body(new ApiResponse("This ID is already in use by another article"));
+        if (status == 2) {
+            return ResponseEntity.status(400).body(new ApiResponse("This ID is already in use by another article"));
+        }
+
+        return ResponseEntity.status(200).body(new ApiResponse("News article added successfully"));
     }
 
     @PutMapping("/update/{id}")

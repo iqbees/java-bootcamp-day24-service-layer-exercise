@@ -16,15 +16,19 @@ public class NewsArticleService {
         return newsArticles;
     }
 
-    public boolean addNewsArticle(NewsArticle newsArticle) {
+    public int addNewsArticle(NewsArticle newsArticle) {
+        if (newsArticle.isPublished()) {
+            return 1; // is published should be false
+        }
+
         for (NewsArticle article : newsArticles) {
             if (article.getId().equals(newsArticle.getId())) {
-                return false;
+                return 2; // article already exists with that ID
             }
         }
 
         newsArticles.add(newsArticle);
-        return true;
+        return 3; // successful
     }
 
     public boolean updateNewsArticle(String id, NewsArticle newsArticle) {
