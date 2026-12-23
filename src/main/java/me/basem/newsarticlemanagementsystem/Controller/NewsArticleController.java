@@ -78,7 +78,7 @@ public class NewsArticleController {
             return ResponseEntity.status(400).body(new ApiResponse("Article is already published"));
         }
 
-        if (status == 2) {
+        if (status == 3) {
             return ResponseEntity.status(400).body(new ApiResponse("News article was not found with that ID"));
         }
 

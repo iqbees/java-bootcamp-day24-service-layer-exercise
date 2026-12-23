@@ -55,15 +55,15 @@ public class NewsArticleService {
         for (NewsArticle article : newsArticles) {
             if (article.getId().equals(id)) {
                 if (article.isPublished()) {
-                    return 1;
+                    return 1; // already published
                 }
 
                 article.setPublished(true);
                 article.setPublishDate(LocalDate.now());
-                return 2;
+                return 2; // successful
             }
         }
-        return 3;
+        return 3; // not found
     }
 
     public List<NewsArticle> getAllPublishedNewsArticles() {
