@@ -1,0 +1,84 @@
+package me.basem.newsarticlemanagementsystem.Service;
+
+import me.basem.newsarticlemanagementsystem.Model.NewsArticle;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+public class NewsArticleService {
+
+    private final List<NewsArticle> newsArticles = new ArrayList<>();
+
+    public List<NewsArticle> getAllNewsArticles() {
+        return newsArticles;
+    }
+
+    public boolean addNewsArticle(NewsArticle newsArticle) {
+        for (NewsArticle article : newsArticles) {
+            if (article.getId().equals(newsArticle.getId())) {
+                return false;
+            }
+        }
+
+        newsArticles.add(newsArticle);
+        return true;
+    }
+
+    public boolean updateNewsArticle(String id, NewsArticle newsArticle) {
+        for (int i = 0; i < newsArticles.size(); i++) {
+            if (newsArticles.get(i).getId().equals(id)) {
+                newsArticles.set(i, newsArticle);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean deleteNewsArticle(String id) {
+        for (int i = 0; i < newsArticles.size(); i++) {
+            if (newsArticles.get(i).getId().equals(id)) {
+                newsArticles.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean publishNewsArticle(String id) {
+        for (NewsArticle article : newsArticles) {
+            if (article.getId().equals(id)) {
+                article.setPublished(true);
+                article.setPublishDate(LocalDate.now());
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public List<NewsArticle> getAllPublishedNewsArticles() {
+        List<NewsArticle> publishedNewsArticles = new ArrayList<>();
+
+        for (NewsArticle article : newsArticles) {
+            if (article.isPublished()) {
+                publishedNewsArticles.add(article);
+            }
+        }
+
+        return publishedNewsArticles;
+    }
+
+    public List<NewsArticle> getNewsArticlesByCategory(String category) {
+        List<NewsArticle> result = new ArrayList<>();
+
+        for (NewsArticle article : newsArticles) {
+            if (article.getCategory().equalsIgnoreCase(category)) {
+                result.add(article);
+            }
+        }
+
+        return result;
+    }
+}
