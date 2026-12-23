@@ -30,10 +30,19 @@ public class NewsArticle {
     private String content;
 
     @NotEmpty(message = "Category should be not empty")
-    @Pattern(regexp = "(?i)^(politics|sports|technology)$", message = "Category should be either 'politics', 'sports', or 'technology'")
+    @Pattern(
+            regexp = "^(politics|sports|technology)$",
+            flags = Pattern.Flag.CASE_INSENSITIVE,
+            message = "Category should be either 'politics', 'sports', or 'technology'"
+    )
     private String category;
 
     @NotEmpty(message = "Image URL should be not empty")
+    @Pattern(
+            regexp = "^(https?://).*\\.(png|jpe?g|gif|webp|svg|bmp)(\\?.*)?$",
+            flags = Pattern.Flag.CASE_INSENSITIVE,
+            message = "Must be a valid image URL ending with .png, .jpg, .jpeg, .gif, .webp, .svg, or .bmp"
+    )
     private String imageUrl;
 
     // since it's primitive boolean it will be false by default
